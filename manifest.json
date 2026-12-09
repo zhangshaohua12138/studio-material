@@ -1,0 +1,26 @@
+{
+  "name": "会议物料生成器 · 工作室",
+  "short_name": "会议物料生成器",
+  "description": "填一份名单，一次生成桌牌、签到表、参会证，在网页里直接打印或存 PDF。政务会议现场物料。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070A",
+  "theme_color": "#05070A",
+  "icons": [
+    {
+      "src": "assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

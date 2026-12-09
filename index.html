@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF9F5">
+<title>会议物料生成器 · 工作室</title>
+<meta name="description" content="填一份名单，一次生成桌牌、签到表、参会证，在网页里直接打印或存 PDF。政务会议现场物料。">
+<meta name="application-name" content="会议物料生成器">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="会议物料生成器">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CC785C'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='8' y='18' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='18' width='6' height='6' fill='none' stroke='%23FAF9F5' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=20261209c">
+<link rel="stylesheet" href="assets/tool.css?v=20261209c">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<a class="skip mono" href="#main">跳到正文</a>
+
+<header class="app-top">
+  <div class="wrap nav">
+    <a class="brand" href="https://studio.jevious.top/" aria-label="工作室 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30"/>
+        <rect x="8" y="8" width="6" height="6" fill="currentColor"/><rect x="18" y="8" width="6" height="6" fill="currentColor"/><rect x="8" y="18" width="6" height="6" fill="currentColor"/><rect x="18.9" y="18.9" width="4.2" height="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span>
+        <span class="brand-name">工作室</span>
+        <span class="brand-sub">GOV / ENTERPRISE</span>
+      </span>
+    </a>
+    <span class="app-title">会议物料生成器</span>
+    <div class="nav-tools">
+      <a class="ghost-link" href="https://studio.jevious.top/">
+        <span>返回官网</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="app-main">
+  <div class="wrap">
+    <div class="app-head">
+      <h1>填一份名单，<em>桌牌、签到表、参会证</em>一起出来。</h1>
+      <p class="lede">一场会要桌牌、签到表、参会证，还要编号对得上。以前是在 Word 里一个个复制，字号挨个调。这里名单只填一次，三样都从它长出来，改完直接打印。</p>
+      <div class="tl-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.2v4M8 4.9v.9"/></svg>
+        <span>示例名单可以直接改，右边会跟着变。真做的时候能接报名表，也能按印厂的尺寸出文件。</span>
+      </div>
+    </div>
+
+    <div class="tl-stage">
+      <aside class="tl-panel" aria-label="输入">
+        <div class="tl-panel-h"><b>会议信息</b><span>Step 01</span></div>
+        <div class="field">
+          <label for="mTitle">会议名称</label>
+          <input id="mTitle" name="title" type="text" value="全区安全生产工作会议" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="mOrg">主办单位</label>
+          <input id="mOrg" name="org" type="text" value="XX 区应急管理局" autocomplete="off">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="mDate">会议时间</label>
+            <input id="mDate" name="date" type="text" value="2026-12-18 09:00" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="mPlace">会议地点</label>
+            <input id="mPlace" name="place" type="text" value="区政务中心 3 号楼报告厅" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="mList">参会名单</label>
+          <textarea id="mList" spellcheck="false">张建国,区委办公室
+李海涛,区应急管理局
+王丽娟,区应急管理局
+陈志强,区公安分局
+赵明远,区消防救援大队
+刘 洋,区市场监管局
+孙晓红,区住建局
+周文斌,城东街道办事处
+吴秀兰,城西街道办事处
+郑国庆,区交通运输局</textarea>
+          <span class="hint">每行一人，格式「姓名,单位」。空着就只出空表。</span>
+        </div>
+        <div class="btn-row col">
+          <button class="btn" type="button" id="mPrint">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 9h8v5H4z"/></svg>
+            打印 / 另存为 PDF
+          </button>
+          <button class="btn ghost sm" type="button" id="mCsv">导出签到表（Excel 可打开）</button>
+          <label class="btn ghost sm" for="mFile">导入 CSV<input id="mFile" type="file" data-csv-target="#mList" accept=".csv,.txt,.tsv" hidden></label>
+          <button class="btn ghost sm" type="button" id="mReset">恢复示例名单</button>
+        </div>
+      </aside>
+
+      <h3 class="sr-only">输出预览</h3>
+      <section class="tl-output" aria-live="polite">
+        <div class="tl-bar">
+          <div class="tl-tabs" role="group" aria-label="切换物料">
+            <button type="button" data-tab="cards" aria-pressed="true">桌牌</button>
+            <button type="button" data-tab="sign" aria-pressed="false">签到表</button>
+            <button type="button" data-tab="badge" aria-pressed="false">参会证</button>
+          </div>
+          <span class="tl-hint" id="mCount">共 <b>10</b> 人</span>
+        </div>
+
+        <!-- 桌牌 -->
+        <div class="panel-view" id="view-cards">
+          <div class="sheet">
+            <div class="sheet-head">
+              <div>
+                <h4 id="cardsTitle">全区安全生产工作会议</h4>
+                <p class="sub" id="cardsSub">XX 区应急管理局 · 2026-12-18 09:00 · 区政务中心 3 号楼报告厅</p>
+              </div>
+              <span class="seal">桌牌 · 折叠式 210×100mm</span>
+            </div>
+            <div class="cards-grid" id="cardsGrid"></div>
+            <div class="sheet-foot"><span>沿虚线对折，正面朝外立在桌上</span><span>共 <b id="cardsN">10</b> 张</span></div>
+          </div>
+        </div>
+
+        <!-- 签到表 -->
+        <div class="panel-view" id="view-sign" hidden>
+          <div class="sheet">
+            <div class="sheet-head">
+              <div>
+                <h4 id="signTitle">全区安全生产工作会议 · 签到表</h4>
+                <p class="sub" id="signSub">XX 区应急管理局 · 时间：2026-12-18 09:00 · 地点：区政务中心 3 号楼报告厅</p>
+              </div>
+              <span class="seal">A4 纵向</span>
+            </div>
+            <table>
+              <thead>
+                <tr><th class="num">序号</th><th>姓名</th><th>单位</th><th class="sign">签名</th></tr>
+              </thead>
+              <tbody id="signBody"></tbody>
+            </table>
+            <div class="sheet-foot"><span>未到场人员请在此表后注明原因</span><span id="signFoot">应到 10 人 · 实到 ______ 人</span></div>
+          </div>
+        </div>
+
+        <!-- 参会证 -->
+        <div class="panel-view" id="view-badge" hidden>
+          <div class="sheet">
+            <div class="sheet-head">
+              <div>
+                <h4 id="badgeTitle">全区安全生产工作会议</h4>
+                <p class="sub" id="badgeSub">XX 区应急管理局 · 2026-12-18 · 区政务中心 3 号楼报告厅</p>
+              </div>
+              <span class="seal">胸卡 · 90×54mm</span>
+            </div>
+            <div class="badge-grid" id="badgeGrid"></div>
+            <div class="sheet-foot"><span>胸卡按名单顺序编号，现场按编号发证更快</span><span>共 <b id="badgeN">10</b> 张</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="app-foot">
+<nav class="tool-switch" aria-label="小工具切换">
+      <span class="lb">更多小工具</span>
+        <a href="./" aria-current="page">会议物料</a>
+        <a href="https://zhangshaohua12138.github.io/studio-checkin/">扫码签到</a>
+        <a href="https://zhangshaohua12138.github.io/studio-roster/">值班排班</a>
+        <a href="https://zhangshaohua12138.github.io/studio-track/">办事进度</a>
+        <a href="https://zhangshaohua12138.github.io/studio-survey/">满意度问卷</a>
+        <a href="https://zhangshaohua12138.github.io/studio-buzzer/">现场抢答</a>
+        <a href="https://zhangshaohua12138.github.io/studio-cert/">证书生成</a>
+        <a href="https://zhangshaohua12138.github.io/studio-lottery/">抽奖摇号</a>
+        <a href="https://zhangshaohua12138.github.io/studio-merge/">名单合并</a>
+        <a href="https://zhangshaohua12138.github.io/studio-wheel/">幸运大转盘</a>
+        <a href="https://zhangshaohua12138.github.io/studio-scratch/">刮刮卡</a>
+      <button class="btn ghost sm tool-print" type="button" data-print>打印当前结果</button>
+    </nav>
+      <p class="app-copy">© 2026 工作室 · 演示数据，不采集信息 · <a href="https://studio.jevious.top/">studio.jevious.top</a></p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/main.js?v=20261209d"></script>
+<script src="assets/tool-material.js?v=20261204a"></script>
+</body>
+</html>
